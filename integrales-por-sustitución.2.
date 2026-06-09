@@ -1,0 +1,32 @@
+# integrales.py
+import sympy as sp
+
+def integral_indefinida(expresion, variable='x'):
+    """Calcula la integral indefinida de una expresión"""
+    x = sp.Symbol(variable)
+    expr = sp.sympify(expresion)
+    resultado = sp.integrate(expr, x)
+    return f"∫ {expresion} dx = {resultado} + C"
+
+def integral_definida(expresion, limite_inf, limite_sup, variable='x'):
+    """Calcula la integral definida"""
+    x = sp.Symbol(variable)
+    expr = sp.sympify(expresion)
+    resultado = sp.integrate(expr, (x, limite_inf, limite_sup))
+    return f"∫_{limite_inf}^{limite_sup} {expresion} dx = {resultado}"
+
+# Ejemplos de uso
+if __name__ == "__main__":
+    print("=== INTEGRALES DIRECTAS ===\n")
+    
+    # Integrales directas básicas
+    print(integral_indefinida("x**2"))        # ∫ x² dx = x³/3 + C
+    print(integral_indefinida("5*x**3"))      # ∫ 5x³ dx = 5x⁴/4 + C
+    print(integral_indefinida("sin(x)"))      # ∫ sin(x) dx = -cos(x) + C
+    print(integral_indefinida("cos(x)"))      # ∫ cos(x) dx = sin(x) + C
+    print(integral_indefinida("exp(x)"))      # ∫ eˣ dx = eˣ + C
+    print(integral_indefinida("1/x"))         # ∫ 1/x dx = ln|x| + C
+    
+    print("\n=== INTEGRALES DEFINIDAS ===\n")
+    print(integral_definida("x**2", 0, 3))    # ∫₀³ x² dx = 9
+    print(integral_definida("sin(x)", 0, sp.pi))  # ∫₀^π sin(x) dx = 2
