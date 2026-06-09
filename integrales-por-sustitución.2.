@@ -1,32 +1,108 @@
-# integrales.py
+# integrales_directas.py
+# Codigo que resuelve integrales directas PASO A PASO
+
 import sympy as sp
 
-def integral_indefinida(expresion, variable='x'):
-    """Calcula la integral indefinida de una expresión"""
+def integral_paso_a_paso(expresion, variable='x'):
+    """
+    Calcula una integral indefinida mostrando todos los pasos
+    """
+    # Definir la variable simbolica
     x = sp.Symbol(variable)
+    
+    # Convertir la expresion a simbolo matematico
     expr = sp.sympify(expresion)
+    
+    print("=" * 60)
+    print(f"📐 INTEGRAL A RESOLVER:")
+    print(f"   ∫ {expresion} d{variable}")
+    print("=" * 60)
+    
+    # PASO 1: Identificar el tipo de funcion
+    print("\n🔍 PASO 1: Identificar la funcion")
+    print(f"   Funcion: {expr}")
+    
+    # PASO 2: Aplicar regla de integracion
+    print("\n📖 PASO 2: Aplicar la regla de integracion correspondiente")
+    
     resultado = sp.integrate(expr, x)
-    return f"∫ {expresion} dx = {resultado} + C"
+    
+    # Mostrar regla segun el tipo
+    if expr.is_constant():
+        print(f"   → Regla: ∫ a dx = a·x")
+        print(f"   → Donde a = {expr}")
+    elif expr.is_polynomial():
+        print(f"   → Regla de potencia: ∫ xⁿ dx = xⁿ⁺¹/(n+1)")
+        terminos = expr.as_poly().terms()
+        for coef, (exp,) in terminos:
+            print(f"   → Para termino {coef}·x^{exp}: ∫ = {coef}·x^{exp+1}/{exp+1}")
+    elif "sin" in str(expr):
+        print(f"   → Regla: ∫ sin({variable}) d{variable} = -cos({variable})")
+    elif "cos" in str(expr):
+        print(f"   → Regla: ∫ cos({variable}) d{variable} = sin({variable})")
+    elif "exp" in str(expr) or "E" in str(expr):
+        print(f"   → Regla: ∫ e^{variable} d{variable} = e^{variable}")
+    elif "1/x" in str(expr) or "x**(-1)" in str(expr):
+        print(f"   → Regla: ∫ 1/x dx = ln|x|")
+    
+    # PASO 3: Mostrar resultado sin constante
+    print("\n🧮 PASO 3: Aplicar la integracion")
+    print(f"   Resultado: {resultado}")
+    
+    # PASO 4: Agregar constante de integracion
+    print("\n✨ PASO 4: Agregar constante de integracion")
+    print(f"   → + C (constante arbitraria)")
+    
+    # RESULTADO FINAL
+    print("\n" + "=" * 60)
+    print("🎯 RESULTADO FINAL:")
+    print(f"   ∫ {expresion} d{variable} = {resultado} + C")
+    print("=" * 60)
+    
+    return resultado
 
-def integral_definida(expresion, limite_inf, limite_sup, variable='x'):
-    """Calcula la integral definida"""
-    x = sp.Symbol(variable)
-    expr = sp.sympify(expresion)
-    resultado = sp.integrate(expr, (x, limite_inf, limite_sup))
-    return f"∫_{limite_inf}^{limite_sup} {expresion} dx = {resultado}"
+def main():
+    print("\n" + "█" * 60)
+    print("   CALCULADORA DE INTEGRALES DIRECTAS - PASO A PASO")
+    print("█" * 60 + "\n")
+    
+    # Ejemplos de integrales directas
+    ejemplos = [
+        "x**2",      # ∫ x² dx
+        "x**3",      # ∫ x³ dx  
+        "5*x**2",    # ∫ 5x² dx
+        "sin(x)",    # ∫ sin(x) dx
+        "cos(x)",    # ∫ cos(x) dx
+        "exp(x)",    # ∫ eˣ dx
+        "1/x",       # ∫ 1/x dx
+        "7",         # ∫ 7 dx
+        "x**4 + 3*x**2",  # ∫ (x⁴ + 3x²) dx
+    ]
+    
+    for i, ej in enumerate(ejemplos, 1):
+        print(f"\n📌 EJEMPLO {i}:")
+        integral_paso_a_paso(ej)
+        print("\n" + "-" * 60)
+    
+    # Permitir al usuario ingresar su propia funcion
+    print("\n" + "=" * 60)
+    print("💡 ¿QUIERES PROBAR TU PROPIA FUNCION?")
+    print("=" * 60)
+    
+    while True:
+        respuesta = input("\n¿Deseas calcular una integral? (s/n): ").lower()
+        if respuesta != 's':
+            print("\n👋 ¡Hasta luego!")
+            break
+        
+        funcion = input("\nIngresa tu funcion (usa ^ para potencias, ej: x^2): ")
+        funcion = funcion.replace('^', '**')
+        
+        try:
+            integral_paso_a_paso(funcion)
+        except Exception as e:
+            print(f"\n❌ Error: Funcion no reconocida. Ejemplos validos: x**2, sin(x), cos(x), exp(x), 1/x")
+            print(f"   Detalle: {e}")
 
-# Ejemplos de uso
 if __name__ == "__main__":
-    print("=== INTEGRALES DIRECTAS ===\n")
-    
-    # Integrales directas básicas
-    print(integral_indefinida("x**2"))        # ∫ x² dx = x³/3 + C
-    print(integral_indefinida("5*x**3"))      # ∫ 5x³ dx = 5x⁴/4 + C
-    print(integral_indefinida("sin(x)"))      # ∫ sin(x) dx = -cos(x) + C
-    print(integral_indefinida("cos(x)"))      # ∫ cos(x) dx = sin(x) + C
-    print(integral_indefinida("exp(x)"))      # ∫ eˣ dx = eˣ + C
-    print(integral_indefinida("1/x"))         # ∫ 1/x dx = ln|x| + C
-    
-    print("\n=== INTEGRALES DEFINIDAS ===\n")
-    print(integral_definida("x**2", 0, 3))    # ∫₀³ x² dx = 9
-    print(integral_definida("sin(x)", 0, sp.pi))  # ∫₀^π sin(x) dx = 2
+    main()
